@@ -5,8 +5,7 @@
 
 body {
     background-color: black;
-    background-image: url("leatherbg.jpg");
-    background-image: url("Weave3BG.jpg");
+    background-image: url("Weave3BG.webp");
     background-color: #000000;
     background-repeat: no-repeat;
     background-position: center;
@@ -200,7 +199,7 @@ p.text {
     margin-left: 0px;
     overflow-x: hidden;
    background-color: black;
-    background-image: url("leathermobile.jpg");
+    background-image: url("Weave3BG.webp");
     
     background-color: #cccccc;
     background-repeat: repeat-y;
@@ -259,7 +258,7 @@ div.divider {
     margin-left: 0px;
     overflow-y: hidden;
    background-color: black;
-   background-image: url("WEAVEphone2BG.jpg");
+   background-image: url("WEAVEphone2BG.webp");
     background-color: #000000;
     background-repeat: no-repeat;
     background-position: center;
