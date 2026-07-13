@@ -28,10 +28,4 @@ function closeGallery() {
     document.body.style.overflow = "auto";
 }
 
-// click anywhere closes
 overlay.addEventListener("click", closeGallery);
-
-// BUT prevent clicks inside content from closing it immediately
-content.addEventListener("click", (e) => {
-    e.stopPropagation();
-});
