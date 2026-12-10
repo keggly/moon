@@ -150,7 +150,7 @@
   </p>
 </div>
 
-<div class="all-wrapper">
+<div class="all-wrapper publications-wrapper">
   <div class="project">
     <div class="image-wrapper" data-images="border.webp, Borderless 2port.webp,Borderless3port.webp,Borderless4port.webp,Borderless5port.webp,
       Borderless6port.webp,Borderless7port.webp, Borderless9port.webp, Borderless8port.webp">
@@ -290,46 +290,12 @@
       <div class="divider" id="bottom"></div>
     </div>
   </div>
-
+</div>
 
 
 
 <div id="galleryOverlay" class="gallery-overlay hidden">
 
-const overlay = document.getElementById("galleryOverlay");
-const content = document.getElementById("galleryContent");
-
-document.querySelectorAll(".image-wrapper").forEach(wrapper => {
-
-    wrapper.addEventListener("click", () => {
-
-        const images = wrapper.dataset.images
-            .split(",")
-            .map(img => img.trim());
-
-        content.innerHTML = "";
-
-        images.forEach(src => {
-            const img = document.createElement("img");
-            img.src = src;
-            content.appendChild(img);
-        });
-
-        overlay.classList.remove("hidden");
-        document.body.style.overflow = "hidden";
-    });
-
-});
-
-function closeGallery() {
-    overlay.classList.add("hidden");
-    document.body.style.overflow = "auto";
-}
-
-overlay.addEventListener("click", closeGallery);
-
-  <div id="galleryContent" class="gallery-content">
-  </div>
 
 </div>
 

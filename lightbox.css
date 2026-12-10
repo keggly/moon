@@ -197,3 +197,103 @@
 
   
 }
+
+/* MOBILE - DESCRIPTION INSIDE GALLERY */
+
+@media (max-width: 900px) {
+
+    .gallery-overlay {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        height: 100dvh;
+
+        display: flex;
+        align-items: flex-start;
+        justify-content: center;
+
+        overflow-x: hidden;
+        overflow-y: auto;
+
+        padding: 0;
+        box-sizing: border-box;
+
+        -webkit-overflow-scrolling: touch;
+
+        z-index: 99999;
+    }
+
+
+    .gallery-content {
+        display: flex;
+        flex-direction: column;
+        flex-wrap: nowrap;
+
+        align-items: center;
+        justify-content: flex-start;
+
+        width: 100%;
+        max-width: 100%;
+        min-height: 100%;
+
+        gap: 30px;
+
+        padding: 65px 20px 40px;
+        margin: 0;
+
+        box-sizing: border-box;
+    }
+
+
+    /* PROJECT DESCRIPTION */
+
+    .gallery-content .gallery-description {
+        display: block !important;
+
+        opacity: 1 !important;
+        visibility: visible !important;
+
+        width: 100%;
+        max-width: 800px;
+
+        height: auto;
+        max-height: none;
+
+        overflow: visible;
+
+        padding: 0 5px 15px;
+        margin: 0;
+
+        box-sizing: border-box;
+
+        text-align: left;
+
+        flex: 0 0 auto;
+    }
+
+
+    /* GALLERY IMAGES */
+
+    .gallery-content img {
+        display: block;
+
+        width: 100%;
+        max-width: 100%;
+
+        height: auto;
+        max-height: none;
+
+        aspect-ratio: auto !important;
+
+        object-fit: contain;
+        object-position: center top;
+
+        margin: 0;
+
+        flex: 0 0 auto;
+    }
+
+}
+
+

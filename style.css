@@ -84,7 +84,7 @@ header svg{
   top: 20px;
   width: auto;
   height: auto;
-
+  z-index: 1000;
 }
 
 div.navigation-item {
@@ -118,6 +118,7 @@ div.navigation-item {
     display: flex;
     gap: 35px;
     z-index: 1000;
+    
 }
 
 .top-navigation a {
@@ -289,12 +290,17 @@ div.divider {
 @media only screen  and (max-width:600px) {
   
 
-  .menu2{
+.menu2 {
     display: block;
+    position: fixed;
+    top: 20px;
+    left: 0;
+    right: auto;
     width: 100vw;
-    margin-left:0px;
-
-  }
+    height: auto;
+    margin-left: 0;
+    z-index: 1000;
+}
   .menu1{
     display: none;
   }
@@ -386,3 +392,127 @@ div.divider {
         font-size: 13pt;
     }
 }
+
+/* PROJECT DESCRIPTION - SHOW ON HOVER */
+
+/* DESKTOP */
+@media (min-width: 601px) {
+
+    .project .description {
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 0.4s ease, visibility 0.4s ease;
+    }
+
+    .project:hover .description {
+        opacity: 1;
+        visibility: visible;
+    }
+
+}
+
+/* MOBILE - HIDE DESCRIPTIONS ON PROJECT OVERVIEW */
+@media (max-width: 900px) {
+
+    .publications-wrapper .project .description {
+        display: none;
+    }
+
+}
+
+/* PUBLICATIONS - SPREAD PROJECT IMAGES */
+
+@media (min-width: 601px) {
+
+    /* Smooth movement */
+    .publications-wrapper .project .image-wrapper {
+        transition: transform 0.6s ease;
+    }
+
+    /* Default positions before hover */
+
+    /* Borderless - original position */
+    .publications-wrapper > .project:nth-child(1) .image-wrapper {
+        transform: translateX(0);
+    }
+
+    /* ECHO - right */
+    .publications-wrapper > .project:nth-child(2) .image-wrapper {
+        transform: translateX(110%);
+    }
+
+    /* REVISIT - middle */
+    .publications-wrapper > .project:nth-child(3) .image-wrapper {
+        transform: translateX(55%);
+    }
+
+    /* Maiden - original position */
+    .publications-wrapper > .project:nth-child(4) .image-wrapper {
+        transform: translateX(0);
+    }
+
+    /* UNWRITTEN - right */
+    .publications-wrapper > .project:nth-child(5) .image-wrapper {
+        transform: translateX(110%);
+    }
+
+    /* Metrics of Ink - middle */
+    .publications-wrapper > .project:nth-child(6) .image-wrapper {
+        transform: translateX(55%);
+    }
+
+    /* ON HOVER - return images to original position */
+    .publications-wrapper > .project:hover .image-wrapper {
+        transform: translateX(0);
+    }
+
+}
+
+/* MOBILE - NO IMAGE MOVEMENT */
+
+@media (max-width: 600px) {
+
+    .publications-wrapper .project .image-wrapper {
+        transform: translateX(0);
+    }
+
+}
+
+
+/* MOBILE - PROJECT SPACING AND DIVIDERS */
+
+@media (max-width: 900px) {
+
+    .publications-wrapper > .project {
+        position: relative;
+
+        height: auto;
+        min-height: 0;
+
+        margin-bottom: 65px;
+        padding-bottom: 50px;
+    }
+
+    /* Afbeeldingen */
+    .publications-wrapper > .project .image-wrapper {
+        margin-bottom: 0;
+    }
+
+    /* Gecentreerde witte scheidingslijn */
+    .publications-wrapper > .project:not(:last-child)::after {
+        content: "";
+
+        position: absolute;
+        bottom: 0;
+        left: 60%;
+        transform: translateX(-50%);
+
+        width: 95%;
+        height: 2px;
+
+        background-color: white;
+        opacity: 0.8;
+    }
+
+}
+
