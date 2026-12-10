@@ -1,37 +1,3 @@
-/*
-const overlay = document.getElementById("galleryOverlay");
-const content = document.getElementById("galleryContent");
-
-document.querySelectorAll(".image-wrapper").forEach(wrapper => {
-
-    wrapper.addEventListener("click", () => {
-
-        const images = wrapper.dataset.images
-            .split(",")
-            .map(img => img.trim());
-
-        content.innerHTML = "";
-
-        images.forEach(src => {
-            const img = document.createElement("img");
-            img.src = src;
-            content.appendChild(img);
-        });
-
-        overlay.classList.remove("hidden");
-        document.body.style.overflow = "hidden";
-    });
-
-});
-
-function closeGallery() {
-    overlay.classList.add("hidden");
-    document.body.style.overflow = "auto";
-}
-
-overlay.addEventListener("click", closeGallery);
-
-*/
 
 const overlay = document.getElementById("galleryOverlay");
 const content = document.getElementById("galleryContent");
@@ -115,3 +81,20 @@ if (overlay && content) {
 
 }
 
+function updateMobileImages() {
+    const isMobile = window.matchMedia("(max-width: 900px)").matches;
+
+    document.querySelectorAll(".image-wrapper").forEach(wrapper => {
+        const img = wrapper.querySelector("img");
+        const mobileImage = wrapper.dataset.mobile;
+        const desktopImage = wrapper.dataset.images.split(",")[0].trim();
+
+        if (mobileImage) {
+            img.src = isMobile ? mobileImage : desktopImage;
+        }
+    });
+}
+
+updateMobileImages();
+
+window.addEventListener("resize", updateMobileImages);

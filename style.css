@@ -323,10 +323,10 @@ div.divider {
   }
 
     div.project .image-wrapper {
-    width: 100vw;
+    width: 170vw;
     /* max-height: 400px; */
     object-fit: cover;
-    margin-left: 5px ;
+    margin-left: -35vw ;
     margin-right: 0px;
  }
 
@@ -352,7 +352,7 @@ div.divider {
     position: relative;
     line-height: 1.5;
     width: 85%;
-    font-size: 16pt;
+    font-size: 14pt;
     margin-left: 35px;
   }
 
@@ -516,3 +516,64 @@ div.divider {
 
 }
 
+@media only screen and (max-width: 600px) {
+    div.project.hand .image-wrapper {
+        width: 105vw !important;
+        margin-left: -3vw !important;
+        margin-right: 0 !important;
+        margin-top: 15vw;
+        margin-bottom: 15vw;
+               transform: rotate(90deg);
+    }
+
+    div.project.hand .image-wrapper img {
+        width: 100%;
+        height: auto;
+    }
+}
+
+@media only screen and (max-width: 600px) {
+    div.project.revisit .image-wrapper {
+        margin-left: -27vw !important;
+        
+    }
+}
+/* FINE ART - MOBILE PROJECT LAYOUT */
+
+@media (max-width: 900px) {
+
+    .fine-art-wrapper > .project {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        width: 95%;
+        height: auto;
+        min-height: 0;
+        margin-bottom: 65px;
+        padding-bottom: 50px;
+    }
+
+    .fine-art-wrapper > .project .image-wrapper {
+        width: 170vw;
+        margin-left: -35vw;
+        margin-bottom: 0;
+    }
+
+    /* Witte scheidingslijn */
+    .fine-art-wrapper > .project:not(:last-child)::after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 95%;
+        height: 2px;
+        background-color: white;
+        opacity: 0.8;
+    }
+
+    /* Beschrijvingen verbergen in het overzicht */
+    .fine-art-wrapper .project .description {
+        display: none;
+    }
+}
